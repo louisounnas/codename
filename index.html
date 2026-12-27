@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sous-entendus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Barlow+Condensed:wght@500;700&display=swap">
+<style>body{margin:0}
+
+/* Plateau plein écran : bandeau, grille 5x4 (4x5 en portrait), barre d'action */
+:root{--bg:#e6ecf2;--card:#fff;--ink:#14213d;--mute:#526079;--line:#c3cedb;--go:#0f7a5a;--trap:#14101a;--trapink:#ff8f8f;--none:#d9c48f;--noneink:#2b210a;--act:#2f4bd8;--actink:#fff;
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1524;--card:#1b263b;--ink:#eef2f8;--mute:#9aa8c0;--line:#31405c;--go:#1d9a72;--trap:#05040a;--none:#8c7a4b;--noneink:#fff8e6;--act:#7d92ff;--actink:#0e1524;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1524;--card:#1b263b;--ink:#eef2f8;--mute:#9aa8c0;--line:#31405c;--go:#1d9a72;--trap:#05040a;--none:#8c7a4b;--noneink:#fff8e6;--act:#7d92ff;--actink:#0e1524;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-user-select:none;user-select:none}
+#app{box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:12px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--disp);margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,7vw,4rem);font-weight:800}
+h2{font-size:clamp(1.4rem,4vw,2.2rem)}
+p{margin:0}
+.mid{margin:auto;width:100%;max-width:34rem;display:flex;flex-direction:column;gap:16px;text-align:center;overflow:auto}
+button,input{font:600 1rem var(--body);min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;touch-action:manipulation}
+input{-webkit-user-select:text;user-select:text;min-width:0}
+button{cursor:pointer}
+button.main{background:var(--act);border-color:var(--act);color:var(--actink)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;font-variant-numeric:tabular-nums}
+.bar span:last-child{color:var(--mute)}
+.grid{flex:1;min-height:0;display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(52px,1fr)}
+@media (orientation:portrait){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.c{position:relative;padding:4px;font-family:var(--disp);font-size:clamp(.8rem,2.3vw,1.5rem);overflow-wrap:anywhere;line-height:1.1}
+.c small{display:block;font:600 .7rem var(--body);margin-top:4px}
+.c.go{background:var(--go);border-color:var(--go);color:#fff}
+.c.trap{background:var(--trap);border-color:var(--trapink);color:var(--trapink)}
+.c.none{background:var(--none);border-color:var(--none);color:var(--noneink)}
+.c.done{opacity:.35}
+.c:disabled{cursor:default}
+.clue{font:800 clamp(1.3rem,4vw,2rem) var(--disp)}
+.rules{text-align:left;color:var(--mute)}
+.rules li{margin-bottom:6px}
+.c.mine-g{border-color:var(--go);box-shadow:inset 0 -8px 0 var(--go)}
+.c.mine-x{border-color:var(--trapink);box-shadow:inset 0 -8px 0 var(--trap)}
+.c.go{box-shadow:none}
+.code{font:800 2.6rem var(--disp);letter-spacing:.15em;-webkit-user-select:text;user-select:text}
+
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#17262b;--card:#e8d9b5;--ink:#f3ead3;--mute:#a9bcb6;--line:#7d6a45;--go:#2f6b4f;--trap:#161214;--trapink:#e0584a;--none:#8d8a80;--noneink:#1d1b17;--act:#b5362b;--actink:#fff6e3;--paper:#e8d9b5;--pen:#2a2118;
+--disp:"Special Elite","Courier New",monospace;--body:"Barlow Condensed","Arial Narrow",sans-serif;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% 30%,#2a444a,var(--bg) 75%) fixed;font-size:18px}
+h1{color:var(--paper);letter-spacing:.02em;text-shadow:0 4px 0 #0006}
+button,input{font-family:var(--body);letter-spacing:.04em;border-radius:6px;background:#22363c;color:var(--ink);border-color:#56706f}
+button.main{background:var(--act);border-color:#7c2018;box-shadow:0 4px 0 #651a13;text-transform:uppercase}
+input{background:var(--paper);color:var(--pen);border-color:var(--line)}
+input::placeholder{color:#7a6a4c}
+.grid{gap:10px;perspective:900px}
+.c{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:4px;padding:6px;border:1px solid var(--line);border-radius:8px;color:var(--pen);
+background:linear-gradient(160deg,#f4e8c9,#dcc695);box-shadow:0 4px 0 #9d8556,0 8px 14px #0007;font-family:var(--disp)}
+.c::before{content:"";position:absolute;inset:5px;border:1px dashed #8a744866;border-radius:5px;pointer-events:none}
+.c>span{display:flex;flex-direction:column;height:100%;justify-content:flex-end;gap:3px}
+.c .w{display:block;background:#fffaf0;border:1px solid #b9a476;border-radius:3px;padding:7px 2px 5px;font-size:clamp(.85rem,2.1vw,1.45rem);text-transform:uppercase}
+.c small{order:-1;margin:auto;font:700 .8rem var(--body);letter-spacing:.1em;text-transform:uppercase}
+.c:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #9d8556}
+.c.mine-g{background:linear-gradient(160deg,#9fc9a8,#5f9b78);border-color:#2f6b4f;box-shadow:0 4px 0 #27543f,0 8px 14px #0007}
+.c.mine-x{background:linear-gradient(160deg,#4a3b3d,#1d1719);border-color:var(--trapink);box-shadow:0 4px 0 #000,0 8px 14px #0007;color:#ffb3a8}
+.c.mine-x .w{color:var(--pen)}
+.c.go{background:linear-gradient(160deg,#3f8a66,#24533d);border-color:#1b3f2e;color:#eafff2;box-shadow:0 2px 0 #163325}
+.c.go .w{color:var(--pen);opacity:.75}
+.c.go small{border:3px double currentColor;border-radius:4px;padding:1px 10px;transform:rotate(-8deg);font-size:1rem}
+.c.none{background:repeating-linear-gradient(135deg,#a9a598 0 8px,#9b978a 8px 16px);border-color:#6f6c62;color:var(--noneink);box-shadow:0 2px 0 #6f6c62}
+.c.trap{background:#161214;border:3px solid var(--trapink);color:var(--trapink)}
+.bar{background:#0f1b1f;border:1px solid #3d5759;border-radius:6px;padding:8px 14px;text-transform:uppercase;letter-spacing:.08em}
+.clue{font-family:var(--disp);background:var(--paper);color:var(--pen);border-radius:4px;padding:2px 14px;box-shadow:0 3px 0 #9d8556;text-transform:uppercase}
+.code{color:var(--paper)}
+.c.fin small{border:0;transform:none;font-size:.75rem}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const WORDS=("Lune,Pont,Avocat,Canard,Glace,Banc,Feuille,Souris,Orange,Phare,Piano,Désert,Volcan,Couronne,Aiguille,Masque,Racine,Pirate,Sorcière,Fusée,Miroir,Tambour,Citron,Requin,Château,Moulin,Ancre,Bouton,Cactus,Diamant,Échelle,Fantôme,Girafe,Horloge,Igloo,Jumelles,Lampe,Marteau,Neige,Océan,Parapluie,Quille,Renard,Sablier,Tortue,Usine,Valise,Wagon,Cerise,Balance,Bougie,Carte,Clé,Cloche,Corde,Crayon,Dragon,Éponge,Flèche,Forêt,Gant,Hibou,Île,Jardin,Journal,Lettre,Loup,Manteau,Marée,Médecin,Miel,Montre,Mouton,Nuage,Œil,Ombre,Or,Pain,Palais,Papillon,Pêche,Pied,Plume,Poivre,Pomme,Port,Prison,Puits,Radio,Reine,Rivière,Robot,Roue,Sable,Savon,Serpent,Sel,Soleil,Table,Tempête,Tigre,Toile,Tour,Train,Trésor,Tunnel,Vague,Vampire,Verre,Violon,Voile,Volant,Balle,Baguette,Barre,Bureau,Cadre,Café,Cape,Chaîne,Champignon,Chapeau,Chat,Cheval,Cirque,Coffre,Cœur,Col,Cuisine,Dent,Drapeau,Étoile,Fer,Fil,Four,Fraise,Frein,Fromage,Gare,Gâteau,Genou,Hôtel,Kiwi,Lait,Langue,Lit,Livre,Main,Note,Numéro,Pièce,Pilote,Plage,Plan,Poêle,Police,Rayon,Règle,Sirène,Temple,Théâtre,Timbre,Vol,Abeille,Aigle,Algue,Allumette,Ambulance,Ampoule,Ananas,Ange,Anneau,Antenne,Araignée,Arbre,Arc,Argent,Armoire,Armure,Arrosoir,Artiste,Ascenseur,Assiette,Astronaute,Atlas,Aube,Aurore,Autoroute,Avalanche,Avion,Bagage,Bague,Baignoire,Bain,Balai,Baleine,Balcon,Ballon,Bambou,Banane,Bandeau,Banque,Baobab,Barbe,Barque,Barrage,Bassin,Bateau,Bâton,Batterie,Berceau,Berger,Beurre,Bibliothèque,Bijou,Billet,Biscuit,Blason,Bocal,Bœuf,Bois,Boîte,Bol,Bonbon,Bonnet,Botte,Bouc,Bouche,Bouchon,Boue,Bouée,Boule,Bouquet,Boussole,Bouteille,Bracelet,Branche,Bras,Brique,Brosse,Brouillard,Bruit,Bûche,Buisson,Bulle,Bus,Cabane,Câble,Cachet,Cadeau,Cadenas,Cage,Cahier,Caillou,Caisse,Calendrier,Caméléon,Caméra,Camion,Campagne,Canal,Canapé,Canne,Canon,Canyon,Capitaine,Caravane,Carnaval,Carotte,Carreau,Carrosse,Cartable,Casque,Casserole,Cathédrale,Cave,Caverne,Ceinture,Cendre,Cercle,Cerf,Cerveau,Chaise,Chalet,Chaleur,Chambre,Chameau,Champ,Chandelle,Chanson,Chapelle,Charbon,Chariot,Chasseur,Chaudron,Chaussette,Chaussure,Chef,Chemin,Cheminée,Chemise,Chêne,Chenille,Chèque,Chercheur,Chèvre,Chien,Chiffre,Chimie,Chocolat,Chou,Chouette,Ciel,Cigale,Cigogne,Ciment,Cinéma,Cintre,Cirage,Ciseaux,Citadelle,Citrouille,Clairière,Clavier,Clocher,Clou,Clown,Coccinelle,Cochon,Cocon,Code,Coiffeur,Coin,Colis,Colle,Collier,Colline,Colombe,Colonne,Comète,Compas,Concert,Concombre,Confiture,Coq,Coquillage,Coquille,Corail,Corbeau,Corne,Cornet,Corps,Costume,Côte,Coton,Cou,Couche,Coude,Couette,Couloir,Coupe,Cour,Courant,Courge,Course,Coussin,Couteau,Couture,Couvercle,Couverture,Crabe,Craie,Crapaud,Cratère,Cravate,Crème,Crêpe,Crevette,Cri,Cristal,Crochet,Crocodile,Croix,Cube,Cuillère,Cuir,Cuivre,Cuve,Cycle,Cygne,Cylindre,Dame,Danse,Dauphin,Dé,Défense,Dentelle,Dentiste,Dessin,Détective,Diable,Dictionnaire,Dieu,Digue,Dinosaure,Disque,Docteur,Doigt,Domino,Donjon,Dos,Douane,Douche,Drap,Drone,Duc,Dune,Eau,Écaille,Écharpe,Éclair,Éclipse,École,Écorce,Écran,Écrevisse,Écriture,Écrou,Écureuil,Écurie,Édredon,Église,Élastique,Électricité,Éléphant,Élève,Émeraude,Empereur,Empreinte,Enclume,Encre,Enfant,Engrenage,Enveloppe,Épaule,Épée,Éperon,Épi,Épice,Épine,Épingle,Équateur,Équipe,Érable,Ermite,Escalier,Escargot,Espace,Espion,Essence,Estomac,Étable,Étagère,Étang,Été,Étincelle,Étiquette,Étoffe,Évasion,Éventail,Évêque,Examen,Fable,Fabrique,Facteur,Faille,Faim,Falaise,Famille,Fanfare,Farce,Farine,Faucon,Faune,Fauteuil,Faux,Fée,Femme,Fenêtre,Ferme,Festin,Fête,Feu,Feutre,Fève,Ficelle,Fiche,Fièvre,Figue,Figure").split(",");
+
+const app=document.getElementById("app"),PREFIX="sous-entendus-fr-",KEY="sous-entendus-duo";
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(p){try{localStorage.setItem(KEY,JSON.stringify({...store.get(),...p}))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b%32]).join("");
+const token=store.get().token||rand(12);store.set({token});
+let role=null,me=0,code="",peer=null,conn=null,S=null,V=null,online=false,err="",name=store.get().name||"",maxTurns=8,mode="maitre",draft="",num=2,last=0,retry=null;
+
+/* ---- règles (exécutées uniquement chez l'hôte) ---- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newGame(names,max,mode,giver){
+  const spec=[["gg",3],["gn",3],["ng",3],["gx",1],["xg",1],["xx",1],["nn",8]];
+  const keys=shuffle((mode==="maitre"?[["gg",9],["xx",1],["nn",10]]:spec).flatMap(([k,n])=>Array(n).fill(k)));
+  const words=shuffle(WORDS.slice()).slice(0,20);
+  return {names,max,mode,turn:1,giver,clue:null,tries:0,over:null,msg:"",last:-1,
+    cards:words.map((w,i)=>({w,k:keys[i],found:false,miss:[false,false]}))};
+}
+const left=p=>S.cards.filter(c=>!c.found&&c.k[p]==="g").length;
+function endTurn(msg){
+  S.msg=msg;S.clue=null;S.tries=0;
+  if(S.turn>=S.max){S.over="time";return}
+  S.turn++;if(S.mode!=="maitre"&&left(1-S.giver))S.giver=1-S.giver;
+}
+function badClue(w,cards){
+  if(!w)return "Écris ton indice.";
+  if(/\s/.test(w))return "Un seul mot.";
+  const low=w.toLocaleLowerCase("fr");
+  if(cards.some(c=>!c.found&&c.w.toLocaleLowerCase("fr")===low))return "Ce mot est dans la grille.";
+  return "";
+}
+function act(p,a){
+  if(!S||!a)return;
+  if(a.t==="new"){if(S.over)S=newGame(S.names,S.max,S.mode,S.mode==="maitre"?1-S.giver:0)}
+  else if(S.over)return;
+  else if(a.t==="clue"){
+    const w=String(a.w||"").trim().slice(0,24);
+    if(p!==S.giver||S.clue||badClue(w,S.cards))return;
+    S.clue={w,n:Math.max(1,Math.min(left(p),a.n|0))};S.tries=0;S.msg="";
+  }else if(p===S.giver||!S.clue)return;
+  else if(a.t==="stop"){if(!S.tries)return;endTurn(`${S.names[p]} s'arrête.`)}
+  else if(a.t==="guess"){
+    const c=S.cards[a.i],g=S.giver;
+    if(!c||c.found||c.miss[g])return;
+    S.tries++;
+    if(c.k[g]==="x"){S.over="trap";S.last=a.i}
+    else if(c.k[g]==="n"){c.miss[g]=true;endTurn(`« ${c.w} » était neutre.`)}
+    else{
+      c.found=true;S.msg=`« ${c.w} » : trouvé !`;
+      if(!S.cards.some(x=>!x.found&&x.k.includes("g")))S.over="win";
+      else if(!left(g))endTurn("Tous les mots de cette clé sont trouvés.");
+      else if(S.tries>=S.clue.n+1)endTurn("Nombre maximal d'essais atteint.");
+    }
+  }else return;
+  store.set({game:{code,S}});sync();
+}
+/* chaque joueur ne reçoit que sa propre clé tant que la partie n'est pas finie */
+function viewFor(p){
+  const targets=S.cards.filter(c=>c.k.includes("g"));
+  return {...S,total:targets.length,done:targets.filter(c=>c.found).length,left:left(p),
+    cards:S.cards.map(c=>({w:c.w,found:c.found,miss:c.miss,k:S.over?c.k:[0,1].map(i=>i===p&&(S.mode!=="maitre"||p===S.giver)?c.k[i]:null)}))};
+}
+function sync(){
+  if(!S){render();return}
+  V=viewFor(0);
+  if(conn&&conn.open)conn.send({t:"state",v:viewFor(1)});
+  render();
+}
+function send(a){if(role==="host")act(0,a);else if(conn&&conn.open)conn.send(a)}
+
+/* ---- connexion ---- */
+function link(){return location.origin+location.pathname+"?s="+code}
+function lost(){online=false;render()}
+function host(resume){
+  role="host";me=0;err="";
+  const g=store.get().game;
+  if(resume&&g){code=g.code;S=g.S;V=viewFor(0)}else{code=rand(5);S=null;V=null}
+  openHost();render();
+}
+function openHost(){
+  if(peer)peer.destroy();
+  peer=new Peer(PREFIX+code);
+  peer.on("connection",c=>{
+    c.on("open",()=>{
+      const m=c.metadata||{};
+      if(conn&&conn.open&&conn.metadata.token!==m.token){c.send({t:"full"});setTimeout(()=>c.close(),500);return}
+      if(conn&&conn!==c)conn.close();
+      conn=c;online=true;last=Date.now();err="";
+      const guest=String(m.name||"Joueur 2").slice(0,14);
+      if(!S)S=newGame([name||"Joueur 1",guest],mode==="maitre"?maxTurns-3:maxTurns,mode,0);else S.names[1]=guest;
+      store.set({game:{code,S}});sync();
+    });
+    c.on("data",d=>{if(c!==conn)return;last=Date.now();if(!online){online=true;render()}if(d&&d.t!=="ping")act(1,d)});
+    c.on("close",()=>{if(c===conn)lost()});
+  });
+  peer.on("open",()=>{err="";render()});
+  peer.on("disconnected",()=>{if(!peer.destroyed)peer.reconnect()});
+  peer.on("error",e=>{
+    err=e.type==="unavailable-id"?"Reconnexion du salon en cours…":"Connexion impossible ("+e.type+"). Nouvel essai…";render();
+    if(e.type!=="peer-unavailable"){clearTimeout(retry);retry=setTimeout(openHost,4000)}
+  });
+}
+function join(c){
+  role="guest";me=1;code=c;V=null;err="";store.set({joined:c});
+  openGuest();render();
+}
+function openGuest(){
+  clearTimeout(retry);if(peer)peer.destroy();
+  online=false;last=Date.now();
+  const p=peer=new Peer();
+  const again=(t)=>{if(p!==peer)return;err=t;online=false;render();clearTimeout(retry);retry=setTimeout(openGuest,3000)};
+  p.on("open",()=>{
+    const c=conn=p.connect(PREFIX+code,{reliable:true,metadata:{name,token}});
+    c.on("open",()=>{online=true;err="";last=Date.now();render()});
+    c.on("data",d=>{
+      if(c!==conn||!d)return;last=Date.now();
+      if(d.t==="state"){V=d.v;online=true;err="";render()}
+      else if(d.t==="full"){role=null;err="Ce salon a déjà deux joueurs.";p.destroy();render()}
+    });
+    c.on("close",()=>{if(role)again("Connexion perdue. Nouvel essai…")});
+  });
+  p.on("error",e=>again(e.type==="peer-unavailable"?"Salon introuvable. Vérifie le code et que l'autre appareil est ouvert.":"Connexion impossible ("+e.type+")."));
+}
+setInterval(()=>{
+  if(!role)return;
+  if(conn&&conn.open)conn.send({t:"ping"});
+  if(Date.now()-last>15000){if(role==="guest")openGuest();else if(online)lost()}
+},5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&role==="guest"&&Date.now()-last>8000)openGuest()});
+
+/* ---- affichage ---- */
+function grid(){
+  const guessing=!V.over&&V.clue&&V.giver!==me&&online;
+  return `<div class="grid">`+V.cards.map((c,i)=>{
+    let cls="c",sub="",dis=!guessing;
+    const mine=c.k[me];
+    if(V.over){
+      const t=r=>({g:"mot",n:"neutre",x:"piège"}[r]);
+      cls+=" fin"+(c.found?" go":(i===V.last?" trap":""));
+      sub=V.mode==="maitre"?t(c.k[0]):`${esc(V.names[0])} : ${t(c.k[0])}<br>${esc(V.names[1])} : ${t(c.k[1])}`;
+    }else if(c.found){cls+=" go";sub="trouvé";dis=true}
+    else{
+      if(mine&&mine!=="n")cls+=" mine-"+mine;
+      sub=mine==="g"?"à faire trouver":mine==="x"?"ton piège":"";
+      if(c.miss[V.giver]){cls+=" none";sub+=(sub?" · ":"")+"essayé";dis=true}
+      else if(c.miss[1-V.giver])sub+=(sub?" · ":"")+"essayé par l'autre";
+    }
+    return `<button class="${cls}" data-i="${i}" ${dis?"disabled":""}><span><b class="w">${esc(c.w)}</b>${sub?`<small>${sub}</small>`:""}</span></button>`;
+  }).join("")+`</div>`;
+}
+function render(){
+  if(!role){
+    const q=new URLSearchParams(location.search).get("s")||"",g=store.get().game;
+    app.innerHTML=`<div class="mid"><h1>Sous-entendus</h1><p>À deux contre la grille, chacun sur son appareil.</p>
+    <input id="name" aria-label="Ton prénom" placeholder="Ton prénom" maxlength="14" value="${esc(name)}">
+    ${q?`<button class="main" data-a="joinlink">Rejoindre le salon ${esc(q.toUpperCase())}</button>`:`
+    <div class="row">${[["maitre","Un fait deviner, l'autre devine"],["duo","Chacun son tour"]].map(([m,l])=>`<button data-m="${m}" class="${m===mode?"main":""}" aria-pressed="${m===mode}">${l}</button>`).join("")}</div>
+    <div class="row">${[[10,"Détente"],[8,"Normal"],[7,"Corsé"]].map(([n,l])=>`<button data-t="${n}" class="${n===maxTurns?"main":""}">${l} · ${mode==="maitre"?n-3:n} tours</button>`).join("")}</div>
+    <button class="main" data-a="create">Créer un salon</button>
+    <div class="row"><input id="code" aria-label="Code du salon" placeholder="Code" maxlength="5" autocapitalize="characters"><button data-a="join">Rejoindre</button></div>
+    ${g&&g.S&&!g.S.over?`<button data-a="resume">Reprendre ma partie (salon ${esc(g.code)})</button>`:""}`}
+    <p role="alert">${esc(err)}</p>
+    <ol class="rules">${mode==="maitre"?`<li>Le créateur du salon fait deviner en premier. Lui seul voit la clé : 9 mots à trouver et 1 piège.</li><li>Il donne un mot et un nombre, l'autre touche les cartes, jusqu'à nombre + 1 essais.</li><li>Une carte neutre termine le tour, le piège fait perdre. Les rôles s'inversent à la partie suivante.</li>`:`<li>Chacun voit sa clé : les mots à faire trouver à l'autre et ses pièges.</li><li>À tour de rôle, un mot d'indice et un nombre. L'autre touche les cartes.</li><li>Une carte neutre termine le tour, un piège fait perdre. Trouvez les 11 mots.</li>`}</ol></div>`;
+    return;
+  }
+  if(!V){
+    app.innerHTML=`<div class="mid">${role==="host"?`<h2>Code du salon</h2><p class="code">${code}</p><p>Sur l'autre appareil, ouvre le jeu et tape ce code, ou envoie ce lien :</p><p style="-webkit-user-select:text;user-select:text;overflow-wrap:anywhere">${esc(link())}</p><button data-a="copy">Copier le lien</button><p>En attente du second joueur…</p>`:`<h2>Connexion au salon ${esc(code)}…</h2>`}<p role="alert">${esc(err)}</p><button data-a="quit">Menu</button></div>`;
+    return;
+  }
+  const other=esc(V.names[1-me]),mine=V.giver===me;
+  const status=V.over?{win:"Gagné, tout est trouvé !",trap:"Piège ! Partie perdue.",time:"Plus de tours. Partie perdue."}[V.over]
+    :V.clue?`<span class="clue">${esc(V.clue.w)} · ${V.clue.n}</span> ${mine?other+" devine":"à toi de deviner"}`
+    :mine?"À toi de donner un indice":`${other} prépare un indice…`;
+  let foot="";
+  if(V.over)foot=`<button class="main" data-a="new">Rejouer</button>`;
+  else if(!V.clue&&mine){
+    num=Math.max(1,Math.min(V.left,num));
+    foot=`<input id="clue" aria-label="Mot indice" placeholder="Ton indice (un mot)" autocomplete="off" maxlength="24" value="${esc(draft)}"><button data-a="minus" aria-label="Moins">−</button><span class="clue">${num}</span><button data-a="plus" aria-label="Plus">+</button><button class="main" data-a="send">Envoyer</button>`;
+  }else if(V.clue&&!mine&&V.tries)foot=`<button data-a="stop">J'arrête là</button>`;
+  app.innerHTML=`<div class="bar"><span>Trouvés ${V.done} / ${V.total}</span><span>Tour ${V.turn} / ${V.max} · salon ${code}</span></div>
+  <div class="row" role="status">${status}</div>${grid()}
+  <p style="text-align:center">${online?esc(err||V.msg):`${other} est déconnecté. Reconnexion…`}</p>
+  <div class="row">${foot}<button data-a="quit">Menu</button></div>`;
+}
+app.addEventListener("input",e=>{
+  if(e.target.id==="name"){name=e.target.value.trim();store.set({name})}
+  if(e.target.id==="clue")draft=e.target.value;
+});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset,a=d.a;
+  if(d.i!==undefined)return send({t:"guess",i:+d.i});
+  if(d.m){mode=d.m;return render()}
+  if(d.t){maxTurns=+d.t;return render()}
+  if(typeof Peer==="undefined"){err="Impossible de charger la connexion. Vérifie internet et recharge.";return render()}
+  if(a==="create")host(false);
+  else if(a==="resume")host(true);
+  else if(a==="join"){const c=document.getElementById("code").value.trim().toUpperCase();if(c.length===5)join(c);else{err="Le code fait 5 caractères.";render()}}
+  else if(a==="joinlink")join(new URLSearchParams(location.search).get("s").toUpperCase());
+  else if(a==="copy")navigator.clipboard.writeText(link()).then(()=>b.textContent="Lien copié",()=>b.textContent="Copie le lien à la main");
+  else if(a==="quit"){role=null;clearTimeout(retry);if(peer)peer.destroy();peer=conn=S=V=null;err="";history.replaceState(null,"",location.pathname);render()}
+  else if(a==="minus"||a==="plus"){num+=a==="plus"?1:-1;render()}
+  else if(a==="send"){const w=draft.trim();err=badClue(w,V.cards);if(!err){draft="";send({t:"clue",w,n:num})}else render()}
+  else if(a==="new"||a==="stop")send({t:a});
+});
+render();
+</script>
+</body>
+</html>
